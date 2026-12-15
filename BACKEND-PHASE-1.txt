@@ -1,0 +1,11 @@
+NINE EASTERN — Phase 1 (local development)
+Requires Node.js 22+ and PostgreSQL. Create a database named welstenforde in pgAdmin.
+In VS Code terminal at project root: npm install
+In a second terminal: cd backend
+npm install
+Copy .env.example to .env and fill in database URL, admin email/password and JWT secret. Generate secret using node -e "console.log(require('crypto').randomBytes(32).toString('hex'))".
+npm run setup
+npm start
+In first terminal: npm run dev
+Open http://localhost:5173/admin/ (use Vite's displayed port if different).
+Storefront remains unchanged. Dashboard uses actual database rows; existing catalogue/cart are not yet connected. Phase 2 onward pending. PostgreSQL uses direct pg driver, not Prisma yet. Production deployment requires HTTPS, production API routing, security review and backups. Never share .env. Database setup and login require local integration testing.

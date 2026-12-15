@@ -1,0 +1,6 @@
+let token=localStorage.getItem('ne-cart-token');let queue=Promise.resolve();
+async function session(){if(!token){const r=await fetch('/api/cart/session',{method:'POST'});if(!r.ok)throw Error('Cart unavailable');token=(await r.json()).token;localStorage.setItem('ne-cart-token',token);}return token;}
+async function request(method,items){for(let attempt=0;attempt<2;attempt++){const t=await session();const r=await fetch('/api/cart',{method,headers:{'Content-Type':'application/json','x-cart-token':t},...(method==='PUT'?{body:JSON.stringify({items})}:{})});if((r.status===404||r.status===400&&method==='GET')&&attempt===0){token=null;localStorage.removeItem('ne-cart-token');continue;}if(!r.ok){let error;try{error=(await r.json()).error;}catch{}throw Error(error||'Cart unavailable');}return r.json();}throw Error('Cart unavailable');}
+export function syncCart(){const run=queue.catch(()=>{}).then(()=>request('PUT',JSON.parse(localStorage.getItem('lc-cart')||'[]').filter(x=>x.database&&x.cat==='Jewellery')));queue=run;return run;}
+export async function initCart(){try{if(!localStorage.getItem('lc-cart'))localStorage.setItem('lc-cart',JSON.stringify((await request('GET')).filter(x=>x.cat==='Jewellery')));else await syncCart();}catch(e){console.warn(e.message);}}
+window.addEventListener('lc-commerce-change',()=>{syncCart().catch(e=>console.warn(e.message));});

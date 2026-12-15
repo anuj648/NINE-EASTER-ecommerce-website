@@ -1,0 +1,2 @@
+import {db,hash} from './db.js';import {readFileSync} from 'node:fs';
+try{const {ADMIN_EMAIL:e,ADMIN_PASSWORD:p}=process.env;if(!e?.includes('@')||!p||p.length<12||p.startsWith('REPLACE'))throw Error('Set admin email and strong password (12+ characters) in .env');await db.query(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));await db.query('INSERT INTO admins(email,password_hash) VALUES($1,$2) ON CONFLICT(email) DO NOTHING',[e.toLowerCase(),hash(p)]);console.log('Database ready; admin created if not already present.');}finally{await db.end();}

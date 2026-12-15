@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap');
+.lux-home{background:#FFFFFF;color:#171717;font-family:'DM Sans',sans-serif}.lux-hero{position:relative;height:100svh;min-height:580px;overflow:hidden;background:#171717}.lux-film{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.lux-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,34,34,.48),rgba(34,34,34,.06) 90%),linear-gradient(0deg,rgba(34,34,34,.27),transparent 42%)}.lux-hero-copy{position:absolute;left:7%;bottom:16%;color:#FFFFFF;z-index:2}.lux-kicker{font-size:10px;letter-spacing:.27em;font-weight:500}.lux-hero h1,.lux-editorial h2{font-family:'Italiana',Georgia,serif;font-weight:400;line-height:.92;letter-spacing:-.045em}.lux-hero h1{font-size:clamp(76px,10vw,168px);margin:25px 0 38px}.lux-hero h1 em,.lux-editorial h2 em{font-style:normal;color:#FFFFFF}.lux-cta{display:inline-flex;gap:50px;align-items:center;padding:17px 22px;border:1px solid rgba(255,255,255,.7);font-size:10px;letter-spacing:.2em;color:#FFFFFF;text-decoration:none;transition:background .4s,color .4s}.lux-cta:hover{background:#FFFFFF;color:#171717}.lux-scroll{position:absolute;right:6%;bottom:7%;font-size:9px;letter-spacing:.24em;color: #FFFFFF;display:flex;gap:20px;align-items:center}.lux-editorial{min-height:650px;display:grid;grid-template-columns:1.12fr .88fr}.lux-editorial-image{min-height:650px;background:url('/images/ne-reference-02.jpg') center/cover no-repeat;transition:background-size 1s}.lux-editorial-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:10% 13%}.lux-editorial h2{font-size:clamp(65px,7vw,112px);margin:35px 0 25px}.lux-editorial h2 em{color:#171717}.lux-editorial p{font-size:13px;letter-spacing:.05em;color:#171717;margin:0 0 36px}.lux-text-link{border-bottom:1px solid #171717;min-width:205px;display:flex;justify-content:space-between;text-decoration:none;color:#171717;font-size:10px;letter-spacing:.16em;padding:14px 0;margin-bottom:9px}.lux-statement{padding:68px 0 75px;text-align:center;overflow:hidden;background:#FFFFFF}.lux-statement>span{font-size:10px;letter-spacing:.3em}.lux-marquee{margin-top:35px;overflow:hidden;white-space:nowrap;font-family:'Italiana',Georgia,serif;font-size:clamp(46px,7vw,108px);line-height:1.1}.lux-marquee>div{width:max-content;animation:lux-slide 34s linear infinite}@keyframes lux-slide{to{transform:translateX(-50%)}}@media(max-width:720px){.lux-hero{height:100svh;min-height:550px;background-position:center}.lux-hero-copy{left:7%;bottom:18%}.lux-hero h1{font-size:clamp(65px,15vw,100px);margin:25px 0}.lux-scroll{right:7%;bottom:5%}.lux-editorial{display:block}.lux-editorial-image{min-height:60svh}.lux-editorial-copy{padding:80px 8%}.lux-editorial h2{font-size:75px}.lux-statement{padding:55px 0}}
+/* Homepage refinement: retain original editorial composition and imagery. */
+@media (min-width:721px){
+ .lux-editorial,.lux-editorial-image{min-height:570px}
+ .lux-editorial-copy{padding:7% 11%}
+}
+.lux-editorial h2{margin:19px 0 15px}
+.lux-editorial p{margin:0 0 19px}
+.lux-text-link{padding:11px 0;margin-bottom:5px}
+.lux-statement{padding:48px 0 52px}
+.lux-marquee{margin-top:23px}
+@media(max-width:720px){
+ .lux-editorial-copy{padding:47px 8% 52px}
+ .lux-editorial h2{margin:17px 0 14px}
+ .lux-editorial p{margin-bottom:17px}
+ .lux-statement{padding:39px 0 42px}
+ .lux-marquee{margin-top:20px}
+}
+
+/* Objects of Desire: 12% smaller heading, desktop and mobile; preserve existing design. */
+.lux-editorial h2 { font-size: clamp(57.2px, 6.16vw, 98.56px); }
+@media (max-width: 720px) { .lux-editorial h2 { font-size: 66px; } }
+
+/* Seamless, compact editorial marquee */
+.lux-statement{background:#FFFFFF;color:#171717;padding:24px 0 26px;margin:0}
+.lux-marquee{margin:12px 0 0;font-family:'Italiana',Georgia,serif;font-weight:400;font-size:clamp(39.1px,5.95vw,91.8px);letter-spacing:.045em;line-height:1.2;color:#171717;text-transform:uppercase;overflow:hidden}
+.lux-marquee>.lux-marquee-track{display:flex;width:max-content;animation:lux-slide 120s linear infinite;will-change:transform}
+.lux-marquee-group{display:flex;flex:none;align-items:center}
+.lux-marquee-group span{display:block;flex:none;padding-right:.65em;white-space:nowrap}
+@media(max-width:720px){.lux-statement{padding:18px 0 20px}.lux-marquee{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.lux-marquee>.lux-marquee-track{animation:none}}
+
+/* Compact continuous homepage banner ticker */
+.lux-home > .ne-between-marquee{display:block;position:relative;width:100%;max-width:100%;overflow:hidden;background:#FFFFFF;color:#171717;border-block:1px solid #E5E5E5;padding:12px 0;box-sizing:border-box;font:400 clamp(15px,2vw,24px)/1.4 'Bodoni Moda',Georgia,serif;letter-spacing:.09em;white-space:nowrap}
+.ne-between-marquee > .ne-between-track{display:flex;flex-wrap:nowrap;width:max-content;max-width:none;animation:ne-banner-ticker 32s linear infinite;will-change:transform}
+.ne-between-track > div{display:flex;flex:0 0 auto;align-items:center;white-space:nowrap}
+.ne-between-track span{display:block;flex:0 0 auto;white-space:nowrap;padding-right:.8em}
+@keyframes ne-banner-ticker{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:720px){.lux-home > .ne-between-marquee{padding:10px 0}}
+@media(prefers-reduced-motion:reduce){.ne-between-marquee > .ne-between-track{animation:none;max-width:100%;width:100%;overflow-x:auto;will-change:auto}}

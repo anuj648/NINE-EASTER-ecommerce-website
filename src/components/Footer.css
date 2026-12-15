@@ -1,0 +1,31 @@
+/* Scoped minimalist footer; other site sections are unchanged. */
+.ne-min-footer{background:#FFFFFF;color:#171717;font-family:Manrope,Arial,sans-serif;font-size:13px;line-height:1.5;border-top:1px solid #E5E5E5;text-align:left}
+.ne-min-footer *{box-sizing:border-box}
+.ne-min-footer a{color:inherit;text-decoration:none}
+.ne-min-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.ne-min-footer :focus-visible{outline:1px solid #171717;outline-offset:4px}
+.ne-footer-inner{max-width:1440px;margin:auto;padding:24px clamp(24px,5vw,78px) 14px}
+.ne-min-footer .ne-footer-wordmark{display:block;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(30px,4.4vw,60px);font-weight:400;letter-spacing:.045em;line-height:1.15;margin-bottom:20px;white-space:nowrap}
+.ne-footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:14px clamp(24px,5vw,80px);align-items:start}
+.ne-min-footer h2{font:500 14px/1.5 Manrope,Arial,sans-serif;letter-spacing:.01em;margin:0 0 9px;color:#171717;text-transform:none}
+.ne-min-footer p{margin:0;color:#171717;font-size:12px;line-height:1.5}
+.ne-min-footer .ne-footer-form{display:block;background:none;border:0;padding:0;margin:0 0 8px;max-width:100%}
+.ne-footer-form label{display:block;font-size:12px;margin-bottom:4px}
+.ne-footer-input{display:flex;align-items:center;border-bottom:1px solid #171717}
+.ne-min-footer .ne-footer-input input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:#171717;padding:7px 0;box-shadow:none;font:inherit}
+.ne-min-footer .ne-footer-input button{background:transparent;color:#171717;border:0;padding:8px 12px;font-size:20px;cursor:pointer}
+.ne-footer-news p a{text-decoration:underline}
+.ne-footer-care a,.ne-footer-legal-links a{display:block;width:fit-content;margin:0 0 5px}
+.ne-footer-region span{margin:0 10px;color:#E5E5E5}
+.ne-footer-legal{grid-column:1/-1;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5}
+.ne-footer-legal summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;cursor:pointer;font-size:14px;font-weight:500}
+.ne-footer-legal summary::-webkit-details-marker{display:none}
+.ne-footer-legal summary::after{content:'';width:7px;height:7px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+.ne-footer-legal[open] summary::after{transform:rotate(225deg)}
+.ne-footer-legal-links{padding:0 0 8px;animation:neFooterReveal .25s ease both}
+@keyframes neFooterReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.ne-footer-end{padding-top:10px;color:#171717;font-size:11px}
+@media(max-width:720px){.ne-footer-inner{padding:20px 20px calc(64px + env(safe-area-inset-bottom,0px))}.ne-min-footer .ne-footer-wordmark{font-size:clamp(24px,6.4vw,40px);margin-bottom:16px}.ne-footer-grid{display:flex;flex-direction:column;gap:16px}.ne-footer-grid>section,.ne-footer-legal{width:100%}.ne-footer-legal summary{padding:12px 0}.ne-min-footer h2{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.ne-footer-legal-links{animation:none}.ne-footer-legal summary::after{transition:none}}
+
+@media(min-width:1024px){.ne-min-footer .ne-footer-inner{max-width:none;width:100%;padding-left:clamp(28px,3vw,60px);padding-right:clamp(28px,3vw,60px);}.ne-min-footer .ne-footer-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,96px);}}
